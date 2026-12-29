@@ -12,7 +12,15 @@ M.base46 = {
   integrations = { "dap", "cmp" },
   hl_add = {
     WinSeparator = { fg = "#7aa2f7" },
-  }
+    -- Neovim stacks tabline colors on top of this group, and base46 doesn't clear it.
+    TabLineFill = { bg = "NONE" },
+  },
+  -- Make the active tab stand out, since transparency removes its background.
+  hl_override = {
+    TbBufOn = { bg = "one_bg2" },
+    TbBufOnClose = { bg = "one_bg2" },
+    TbBufOnModified = { bg = "one_bg2" },
+  },
 }
 
 M.nvdash = { load_on_startup = true }
